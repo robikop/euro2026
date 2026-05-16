@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Eurovision 2026 · דרג את הגמר</title>
+  <meta name="theme-color" content="#1a0a2e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-text-size-adjust:100%}
+    body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#0f0618;color:#fff;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+    .shell{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#1a0a2e 0%,#2d0a4e 30%,#3a0d5c 60%,#2d0a4e 85%,#1a0a2e 100%);position:relative;overflow:hidden}
+    .shell::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,77,166,.25) 0%,transparent 65%);pointer-events:none}
+    .shell::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(99,102,241,.25) 0%,transparent 65%);pointer-events:none}
+    .spotlight{position:absolute;top:0;left:50%;transform:translateX(-50%);width:90%;height:250px;background:radial-gradient(ellipse at top,rgba(255,77,166,.12) 0%,transparent 60%);pointer-events:none}
+    #app{position:relative;z-index:1;padding:20px 16px 40px 16px}
+    .t{font-family:'Bebas Neue',sans-serif;letter-spacing:2px}
+    .flag{width:40px;height:28px;object-fit:cover;border-radius:4px;flex-shrink:0;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+    .flag-fb{width:40px;height:28px;border-radius:4px;flex-shrink:0;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.15)}
+    .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:10px;overflow:hidden;-webkit-tap-highlight-color:transparent}
+    .card.open{background:rgba(255,255,255,.1);border-color:rgba(255,77,166,.45)}
+    .card-h{display:flex;align-items:center;gap:11px;padding:12px;cursor:pointer}
+    .badge{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+    .badge-e{background:rgba(255,255,255,.06);color:rgba(255,255,255,.4);font-size:10px;font-weight:500;font-family:'Inter',sans-serif;letter-spacing:0}
+    .badge-12{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a0a2e;box-shadow:0 0 14px rgba(251,191,36,.4)}
+    .badge-hi{background:linear-gradient(135deg,#ff4da6,#c026d3);color:#fff;box-shadow:0 0 10px rgba(255,77,166,.3)}
+    .badge-lo{background:rgba(99,102,241,.4);color:#fff}
+    .pb{width:100%;padding:12px 0;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-appearance:none}
+    .pb:disabled{opacity:.25;cursor:not-allowed}
+    .pb-sel{background:linear-gradient(135deg,#ff4da6,#c026d3);border-color:#ff4da6}
+    .pb-12{background:linear-gradient(135deg,#fbbf24,#f59e0b);border-color:#fbbf24;color:#1a0a2e}
+    .tabs{display:flex;gap:4px;background:rgba(0,0,0,.3);padding:4px;border-radius:12px}
+    .tab{flex:1;border:none;padding:10px 4px;border-radius:8px;font-size:13px;cursor:pointer;color:rgba(255,255,255,.7);font-family:'Inter',sans-serif;background:transparent;font-weight:400;-webkit-tap-highlight-color:transparent;-webkit-appearance:none}
+    .tab.on{background:rgba(255,255,255,.15);color:#fff;font-weight:600}
+    .prog-bg{height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+    .prog-fill{height:100%;background:linear-gradient(90deg,#ff4da6,#fbbf24);border-radius:999px}
+    .clr-btn{width:100%;margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.12);padding:10px;border-radius:10px;font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;font-family:'Inter',sans-serif;-webkit-appearance:none}
+    .reset-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:8px 16px;border-radius:10px;font-size:12px;color:rgba(255,255,255,.55);cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;-webkit-appearance:none}
+    .dim{color:rgba(255,255,255,.35)}
+    .muted{color:rgba(255,255,255,.55)}
+    .sep{border-top:1px solid rgba(255,255,255,.08)}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="spotlight"></div>
+    <div id="app">
+      <div style="text-align:center;padding:4rem 1rem;color:rgba(255,255,255,.5)">טוען...</div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+
+  var S=[
+    {ord:1,code:"dk",c:"\u05d3\u05e0\u05de\u05e8\u05e7",a:"S\u00f8ren Torpegaard Lund",s:"F\u00f8r vi g\u00e5r hjem",odds:23,ch:"3%"},
+    {ord:2,code:"de",c:"\u05d2\u05e8\u05de\u05e0\u05d9\u05d4",a:"Sarah Engels",s:"Fire",odds:23,ch:"<1%"},
+    {ord:3,code:"il",c:"\u05d9\u05e9\u05e8\u05d0\u05dc",a:"Noam Bettan",s:"Michelle",odds:4,ch:"6%"},
+    {ord:4,code:"be",c:"\u05d1\u05dc\u05d2\u05d9\u05d4",a:"Essyla",s:"Dancing on the Ice",odds:24,ch:"<1%"},
+    {ord:5,code:"al",c:"\u05d0\u05dc\u05d1\u05e0\u05d9\u05d4",a:"Alis",s:"N\u00e2n",odds:16,ch:"1%"},
+    {ord:6,code:"gr",c:"\u05d9\u05d5\u05d5\u05df",a:"Akylas",s:"Ferto",odds:3,ch:"8%"},
+    {ord:7,code:"ua",c:"\u05d0\u05d5\u05e7\u05e8\u05d0\u05d9\u05e0\u05d4",a:"Lel\u00e9ka",s:"Ridnym",odds:13,ch:"1%"},
+    {ord:8,code:"au",c:"\u05d0\u05d5\u05e1\u05d8\u05e8\u05dc\u05d9\u05d4",a:"Delta Goodrem",s:"Eclipse",odds:2,ch:"19%"},
+    {ord:9,code:"rs",c:"\u05e1\u05e8\u05d1\u05d9\u05d4",a:"Lavina",s:"Kraj mene",odds:20,ch:"<1%"},
+    {ord:10,code:"mt",c:"\u05de\u05dc\u05d8\u05d4",a:"Aidan",s:"Bella",odds:10,ch:"2%"},
+    {ord:11,code:"cz",c:"\u05e6\u05f3\u05db\u05d9\u05d4",a:"Daniel \u017di\u017eka",s:"Crossroads",odds:11,ch:"1%"},
+    {ord:12,code:"bg",c:"\u05d1\u05d5\u05dc\u05d2\u05e8\u05d9\u05d4",a:"Dara",s:"Bangaranga",odds:7,ch:"3%"},
+    {ord:13,code:"hr",c:"\u05e7\u05e8\u05d5\u05d0\u05d8\u05d9\u05d4",a:"Lelek",s:"Andromeda",odds:15,ch:"1%"},
+    {ord:14,code:"gb",c:"\u05d1\u05e8\u05d9\u05d8\u05e0\u05d9\u05d4",a:"Look Mum No Computer",s:"Eins, Zwei, Drei",odds:21,ch:"<1%"},
+    {ord:15,code:"fr",c:"\u05e6\u05e8\u05e4\u05ea",a:"Monroe",s:"Regarde !",odds:9,ch:"2%"},
+    {ord:16,code:"md",c:"\u05de\u05d5\u05dc\u05d3\u05d5\u05d1\u05d4",a:"Satoshi",s:"Viva, Moldova",odds:12,ch:"1%"},
+    {ord:17,code:"fi",c:"\u05e4\u05d9\u05e0\u05dc\u05e0\u05d3",a:"Linda Lampenius & Pete Parkkonen",s:"Liekinheitin",odds:1,ch:"42%"},
+    {ord:18,code:"pl",c:"\u05e4\u05d5\u05dc\u05d9\u05df",a:"Alicja",s:"Pray",odds:19,ch:"<1%"},
+    {ord:19,code:"lt",c:"\u05dc\u05d9\u05d8\u05d0",a:"Lion Ceccah",s:"S\u00f3lo quiero m\u00e1s",odds:22,ch:"<1%"},
+    {ord:20,code:"se",c:"\u05e9\u05d5\u05d5\u05d3\u05d9\u05d4",a:"Felicia",s:"My System",odds:14,ch:"1%"},
+    {ord:21,code:"cy",c:"\u05e7\u05e4\u05e8\u05d9\u05e1\u05d9\u05df",a:"Antigoni",s:"Jalla",odds:17,ch:"1%"},
+    {ord:22,code:"it",c:"\u05d0\u05d9\u05d8\u05dc\u05d9\u05d4",a:"Sal Da Vinci",s:"Per sempre s\u00ec",odds:8,ch:"2%"},
+    {ord:23,code:"no",c:"\u05e0\u05d5\u05e8\u05d5\u05d5\u05d2\u05d9\u05d4",a:"Jonas Lovv",s:"Ya ya ya",odds:18,ch:"<1%"},
+    {ord:24,code:"ro",c:"\u05e8\u05d5\u05de\u05e0\u05d9\u05d4",a:"Alexandra C\u0103pit\u0103nescu",s:"Choke Me",odds:5,ch:"6%"},
+    {ord:25,code:"at",c:"\u05d0\u05d5\u05e1\u05d8\u05e8\u05d9\u05d4",a:"Cosm\u00f3",s:"Tanzschein",odds:25,ch:"<1%"}
+  ];
+
+  var PTS = [12,10,8,7,6,5,4,3,2,1];
+  var AB = {dk:"DK",de:"DE",il:"IL",be:"BE",al:"AL",gr:"GR",ua:"UA",au:"AU",rs:"RS",mt:"MT",cz:"CZ",bg:"BG",hr:"HR",gb:"UK",fr:"FR",md:"MD",fi:"FI",pl:"PL",lt:"LT",se:"SE",cy:"CY",it:"IT",no:"NO",ro:"RO",at:"AT"};
+  var R = {};
+  var sortMode = "order";
+  var openC = null;
+
+  function load() {
+    try { R = JSON.parse(localStorage.getItem("esc26r") || "{}"); } catch(e) { R = {}; }
+  }
+  function save() {
+    try { localStorage.setItem("esc26r", JSON.stringify(R)); } catch(e) {}
+  }
+
+  function esc(str) {
+    var d = document.createElement("div");
+    d.appendChild(document.createTextNode(str));
+    return d.innerHTML;
+  }
+
+  function flagImg(code) {
+    var ab = AB[code] || code.toUpperCase();
+    return '<img class="flag" src="https://flagcdn.com/w80/' + code + '.png" alt="' + ab + '" onerror="this.style.display=\'none\';this.insertAdjacentHTML(\'afterend\',\'<div class=flag-fb>' + ab + '</div>\')" />';
+  }
+
+  function badgeHTML(ord) {
+    var p = R[ord];
+    if (!p) return '<div class="badge badge-e">\u05d3\u05e8\u05d2</div>';
+    var cl = p === 12 ? "badge-12" : p >= 8 ? "badge-hi" : "badge-lo";
+    return '<div class="badge ' + cl + '">' + p + '</div>';
+  }
+
+  function getSorted() {
+    var a = S.slice();
+    if (sortMode === "my") {
+      a.sort(function(x, y) {
+        var px = R[x.ord] || -1;
+        var py = R[y.ord] || -1;
+        return px !== py ? py - px : x.ord - y.ord;
+      });
+    } else if (sortMode === "odds") {
+      a.sort(function(x, y) { return x.odds - y.odds; });
+    }
+    return a;
+  }
+
+  function cardHTML(song) {
+    var isOpen = openC === song.ord;
+    var used = {};
+    var my = R[song.ord];
+    var k;
+    for (k in R) { if (R.hasOwnProperty(k)) used[R[k]] = true; }
+
+    var btns = "";
+    for (var i = 0; i < PTS.length; i++) {
+      var p = PTS[i];
+      var ue = used[p] && my !== p;
+      var im = my === p;
+      var cl = "pb";
+      if (im && p === 12) cl += " pb-12";
+      else if (im) cl += " pb-sel";
+      btns += '<button class="' + cl + '" ' + (ue ? "disabled" : "") + ' onclick="window._rate(' + song.ord + ',' + p + ')">' + p + '</button>';
+    }
+
+    var h = '<div class="card' + (isOpen ? " open" : "") + '">';
+    h += '<div class="card-h" onclick="window._tog(' + song.ord + ')">';
+    h += '<div class="t" style="font-size:16px;color:rgba(255,255,255,.4);width:24px;text-align:center;flex-shrink:0">' + song.ord + '</div>';
+    h += flagImg(song.code);
+    h += '<div style="flex:1;min-width:0">';
+    h += '<div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(song.c) + '</div>';
+    h += '<div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right;margin-top:2px">' + esc(song.a) + ' \u2014 ' + esc(song.s) + '</div>';
+    h += '</div>';
+    h += '<div style="display:flex;flex-direction:column;align-items:center;gap:1px;flex-shrink:0;padding:0 4px">';
+    h += '<div class="dim" style="font-size:9px;text-transform:uppercase;letter-spacing:.5px">Odds</div>';
+    h += '<div class="t" style="font-size:16px;' + (song.odds <= 3 ? "color:#fbbf24;" : "") + '">#' + song.odds + '</div>';
+    h += '</div>';
+    h += badgeHTML(song.ord);
+    h += '</div>';
+
+    if (isOpen) {
+      h += '<div class="sep" style="padding:14px 12px">';
+      h += '<div style="display:flex;justify-content:space-between;padding:0 0 12px;font-size:11px">';
+      h += '<span class="muted">\u05e1\u05d9\u05db\u05d5\u05d9\u05d9 \u05d6\u05db\u05d9\u05d9\u05d4: <span style="color:#fff;font-weight:600">' + song.ch + '</span></span>';
+      h += '<span class="muted">\u05d3\u05d9\u05e8\u05d5\u05d2 \u05d1\u05d5\u05e7\u05e8\u05d9\u05dd: <span style="color:#fff;font-weight:600">#' + song.odds + '/25</span></span>';
+      h += '</div>';
+      h += '<div class="muted" style="font-size:11px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.5px">\u05d4\u05e7\u05e6\u05d4 \u05e0\u05d9\u05e7\u05d5\u05d3</div>';
+      h += '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">' + btns + '</div>';
+      if (my) {
+        h += '<button class="clr-btn" onclick="window._clr(' + song.ord + ')">\u05d1\u05d8\u05dc \u05d3\u05d9\u05e8\u05d5\u05d2</button>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function render() {
+    var arr = getSorted();
+    var rated = Object.keys(R).length;
+    var rem = 10 - rated;
+
+    function tabBtn(id, label) {
+      return '<button class="tab' + (sortMode === id ? " on" : "") + '" onclick="window._setSort(\'' + id + '\')">' + label + '</button>';
+    }
+
+    var h = '<div>';
+    h += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding:0 4px">';
+    h += '<div>';
+    h += '<div class="t" style="font-size:28px;line-height:1">EUROVISION <span style="color:#ff4da6">2026</span></div>';
+    h += '<div class="muted" style="font-size:11px;margin-top:3px">Vienna \u00b7 Wiener Stadthalle \u00b7 16.05.2026</div>';
+    h += '</div>';
+    if (rated > 0) {
+      h += '<button class="reset-btn" onclick="window._resetAll()">\u05d0\u05e4\u05e1 \u05d4\u05db\u05dc</button>';
+    }
+    h += '</div>';
+
+    h += '<div style="background:rgba(0,0,0,.25);padding:12px 14px;border-radius:12px;margin-bottom:12px;border:1px solid rgba(255,255,255,.08)">';
+    h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">';
+    h += '<span style="font-size:12px;color:rgba(255,255,255,.7)">\u05d3\u05d9\u05e8\u05d2\u05ea <span style="color:#fff;font-weight:600">' + rated + '</span> \u05de\u05ea\u05d5\u05da 10</span>';
+    h += '<span style="font-size:12px;font-weight:600;color:' + (rem > 0 ? "#ff4da6" : "#fbbf24") + '">' + (rem > 0 ? "\u05e0\u05d5\u05ea\u05e8\u05d5 " + rem : "\u05d4\u05d5\u05e9\u05dc\u05dd \u2605") + '</span>';
+    h += '</div>';
+    h += '<div class="prog-bg"><div class="prog-fill" style="width:' + Math.round(rated / 10 * 100) + '%"></div></div>';
+    h += '</div>';
+
+    h += '<div class="tabs" style="margin-bottom:14px">';
+    h += tabBtn("order", "\u05e1\u05d3\u05e8 \u05d4\u05d5\u05e4\u05e2\u05d4");
+    h += tabBtn("my", "\u05d4\u05d3\u05d9\u05e8\u05d5\u05d2 \u05e9\u05dc\u05d9");
+    h += tabBtn("odds", "\u05d1\u05d5\u05e7\u05e8\u05d9\u05dd");
+    h += '</div>';
+
+    for (var i = 0; i < arr.length; i++) {
+      h += cardHTML(arr[i]);
+    }
+
+    h += '<div style="text-align:center;padding:1.25rem 0 .5rem;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:1px">UNITED BY MUSIC \u00b7 VIENNA 2026</div>';
+    h += '</div>';
+
+    document.getElementById("app").innerHTML = h;
+  }
+
+  // Expose functions to global scope for onclick handlers
+  window._tog = function(ord) { openC = openC === ord ? null : ord; render(); };
+  window._rate = function(ord, p) {
+    var k;
+    for (k in R) { if (R.hasOwnProperty(k) && R[k] === p) delete R[k]; }
+    R[ord] = p;
+    save();
+    render();
+  };
+  window._clr = function(ord) { delete R[ord]; save(); render(); };
+  window._setSort = function(m) { sortMode = m; render(); };
+  window._resetAll = function() {
+    if (confirm("\u05d1\u05d8\u05d5\u05d7 \u05e9\u05d0\u05ea\u05d4 \u05e8\u05d5\u05e6\u05d4 \u05dc\u05d0\u05e4\u05e1 \u05d0\u05ea \u05db\u05dc \u05d4\u05d3\u05d9\u05e8\u05d5\u05d2\u05d9\u05dd?")) {
+      R = {};
+      save();
+      openC = null;
+      render();
+    }
+  };
+
+  // Init
+  load();
+  render();
+
+})();
+</script>
+</body>
+</html>
